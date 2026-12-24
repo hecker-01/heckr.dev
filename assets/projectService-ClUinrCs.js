@@ -1,4 +1,4 @@
-import{n as e,t}from"./frontmatterService-COEGX6Lh.js";var n=`---
+import{n as e,t}from"./frontmatterService-COEGX6Lh.js";var n={mauve:`#cba6f7`,blue:`#89b4fa`,green:`#a6e3a1`,red:`#f38ba8`,pink:`#f5c2e7`,yellow:`#f9e2af`,teal:`#94e2d5`,sapphire:`#74c7ec`,sky:`#89dceb`,lavender:`#b4befe`,peach:`#fab387`,maroon:`#eba0ac`,flamingo:`#f2cdcd`},r=Object.assign({"/projects/jellycord.md":`---
 title: Jellycord
 slug: jellycord
 description: A Jellyfin plugin that shares linked users’ playback as their Discord status, complete with artwork and progress.
@@ -36,7 +36,7 @@ Jellycord is an early project for Jellyfin 12 and .NET 10. Its Discord headless-
 - **Language:** C# / .NET
 - **Presence:** Discord Social SDK presence flow
 - **License:** GPL-3.0
-`,r=`---
+`,"/projects/kitsudo.md":`---
 title: Kitsudo
 slug: kitsudo
 description: A local-first task planner for Android with subtasks, reminders, custom themes, and a Wear OS companion.
@@ -84,7 +84,7 @@ git clone https://github.com/hecker-01/Kitsudo.git
 cd Kitsudo
 ./gradlew assembleGithubRelease
 \`\`\`
-`,i=`---
+`,"/projects/look-studio.md":`---
 title: Look Studio
 slug: look-studio
 description: Your panel, your look. A theme extension for Pterodactyl 2.0 with 16 looks, 7 bar layouts and a live editor.
@@ -133,7 +133,7 @@ Look Studio needs Pterodactyl Panel 2.0. It is original work and is not affiliat
 :::details What happens if I remove it?
 Nothing breaks. The panel goes back to the classic theme. Announcements, buttons and short links live in their own \`ext_look_studio_*\` tables.
 :::
-`,a=`---
+`,"/projects/marquee.md":`---
 title: Marquee
 slug: marquee
 description: A small card slides in on your desktop whenever a new Spotify song starts, then slips away.
@@ -182,7 +182,7 @@ cargo build --release
 - Spotify sometimes reports a skip several seconds late
 - Exclusive fullscreen games can draw over the card
 :::
-`,o=`---
+`,"/projects/mcbe-pack-decryptor.md":`---
 title: MCBE Pack Decryptor
 slug: mcbe-pack-decryptor
 description: Python CLI that decrypts encrypted Minecraft Bedrock Edition marketplace packs using AES-CFB.
@@ -273,7 +273,7 @@ Decryption complete! Output folder: /home/user/my-pack-decrypted
 \`\`\`
 
 :::
-`,s=`---
+`,"/projects/pingr.md":`---
 title: Pingr
 slug: pingr
 description: Overlay a Discord ping badge onto any server icon to make your entire server think they got pinged.
@@ -328,7 +328,7 @@ Keeps things dead simple. The overlay is just a transparent PNG with the badge s
 ---
 
 Built in an afternoon on April 1st. It does exactly one thing.
-`,c=`---
+`,"/projects/portfolio.md":`---
 title: Portfolio
 slug: portfolio
 description: Built with Vue.js and Tailwind CSS, showcasing my projects and skills.
@@ -423,7 +423,7 @@ Post and project detail views are not separate routes - they render inline when 
 - **HTTP**: Fetch (GitHub API, contribution API)
 - **Presence**: Lanyard WebSocket API
 - **Hosting**: Static deployment
-`,l=`---
+`,"/projects/quoter.md":`---
 title: Quoter
 slug: quoter
 description: A Discord bot that turns any message into a beautiful quote image, perfect for sharing and saving conversations.
@@ -479,7 +479,7 @@ Quoter needs the **Attach Files** permission in a channel to send the image.
 - Custom colors and sizes are forgotten when the app restarts; the controls on an older quote fall back to the theme defaults
 - Lyric style is its own layout, so curved blend and magik do nothing there
 :::
-`,u=`---
+`,"/projects/recodr.md":`---
 title: reCodr
 slug: recodr
 description: Desktop video re-encoder with hardware-accelerated GPU encoding via ffmpeg.
@@ -564,7 +564,7 @@ An encoder family is included if **at least one** of its codecs (H.264 or HEVC) 
 - **Backend:** ffmpeg / ffprobe via \`child_process.spawn()\`
 - **Language:** Vanilla JavaScript - no frameworks, no bundler
 - **License:** GPL-2.0
-`,d=`---
+`,"/projects/satissuite.md":`---
 title: satisSuite
 slug: satissuite
 description: Modular Minecraft plugin suite for Spigot/Paper servers, covering moderation, player management, and server utilities.
@@ -596,7 +596,7 @@ satisSuite is a Minecraft plugin suite for Spigot/Paper servers. It's built arou
 ## Technical Details
 
 Built in Java for the Spigot/Paper API. The plugin targets clean command structure and a straightforward configuration format.
-`,f=`---
+`,"/projects/wordr.md":`---
 title: Wordr
 slug: wordr
 description: Client-side Markdown to DOCX converter
@@ -650,4 +650,4 @@ Wordr never sends your content to a server. Markdown parsing, AST transformation
 - **Icons:** Font Awesome 6
 - **License:** GPL-2.0
   :::
-`,p={mauve:`#cba6f7`,blue:`#89b4fa`,green:`#a6e3a1`,red:`#f38ba8`,pink:`#f5c2e7`,yellow:`#f9e2af`,teal:`#94e2d5`,sapphire:`#74c7ec`,sky:`#89dceb`,lavender:`#b4befe`,peach:`#fab387`,maroon:`#eba0ac`,flamingo:`#f2cdcd`},m=Object.assign({"/projects/jellycord.md":n,"/projects/kitsudo.md":r,"/projects/look-studio.md":i,"/projects/marquee.md":a,"/projects/mcbe-pack-decryptor.md":o,"/projects/pingr.md":s,"/projects/portfolio.md":c,"/projects/quoter.md":l,"/projects/recodr.md":u,"/projects/satissuite.md":d,"/projects/wordr.md":f}),h=()=>{let n=[],r=1;return Object.entries(m).forEach(([i,a])=>{let{frontmatter:o,content:s}=t(a,i),c=e(o,i,i);n.push({id:r++,slug:c,title:o.title||c,description:o.description||``,coverImage:o.coverImage||null,accentColor:o.accentColor||`mauve`,accentColorHex:p[o.accentColor]||p.mauve,tags:o.tags||[],url:o.url||null,urlLabel:o.urlLabel||`Live Site`,github:o.github||null,status:o.status||`active`,unlisted:o.unlisted===!0,content:s.trim()})}),n},g=null,_=(e=!1)=>(g||=h(),(e?[...g]:g.filter(e=>!e.unlisted)).sort((e,t)=>e.title.localeCompare(t.title))),v=e=>_(!0).find(t=>t.slug===e),y=()=>{let e=new Set;return _().forEach(t=>{t.tags.forEach(t=>e.add(t))}),Array.from(e).sort()};export{y as n,v as r,_ as t};
+`}),i=()=>{let i=[],a=1;return Object.entries(r).forEach(([r,o])=>{let{frontmatter:s,content:c}=t(o,r),l=e(s,r,r);i.push({id:a++,slug:l,title:s.title||l,description:s.description||``,coverImage:s.coverImage||null,accentColor:s.accentColor||`mauve`,accentColorHex:n[s.accentColor]||n.mauve,tags:s.tags||[],url:s.url||null,urlLabel:s.urlLabel||`Live Site`,github:s.github||null,status:s.status||`active`,unlisted:s.unlisted===!0,content:c.trim()})}),i},a=null,o=(e=!1)=>(a||=i(),(e?[...a]:a.filter(e=>!e.unlisted)).sort((e,t)=>e.title.localeCompare(t.title))),s=e=>o(!0).find(t=>t.slug===e),c=()=>{let e=new Set;return o().forEach(t=>{t.tags.forEach(t=>e.add(t))}),Array.from(e).sort()};export{c as n,s as r,o as t};
