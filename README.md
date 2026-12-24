@@ -42,7 +42,7 @@ heckr.dev/
 ├── src/
 │   ├── components/       # vue components
 │   ├── pages/            # page components (Home, Posts, Projects)
-│   ├── router/           # vue router configuration
+│   ├── router/           # vue router configuration and short link redirects
 │   └── services/         # business logic and API services
 │       ├── markdownService.js    # custom markdown parser
 │       ├── postService.js        # post management
@@ -191,6 +191,18 @@ Configure your server at $[server-ip]
 posts and projects automatically appear in their respective pages once the markdown file is created. no database or manual configuration needed.
 
 ## configuration
+
+### redirects
+
+short links live in `src/router/redirects.js`. add a line with the alias and the page it should open:
+
+```javascript
+export const redirects = {
+  "/quoter": "/projects/quoter/",
+};
+```
+
+the build creates the redirect page and fails if the alias is already taken or the target page does not exist.
 
 ### colors
 

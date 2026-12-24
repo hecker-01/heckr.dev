@@ -1,6 +1,8 @@
 import { createRouter } from "vue-router";
+import { redirects } from "./redirects.js";
 
 const routes = [
+  ...Object.entries(redirects).map(([path, redirect]) => ({ path, redirect })),
   {
     path: "/",
     name: "Home",
@@ -24,14 +26,6 @@ const routes = [
     name: "Projects",
     component: () => import("@/pages/Projects.vue"),
     meta: { title: "Projects | heckr.dev" },
-  },
-  {
-    path: "/kitsudo",
-    redirect: "/projects/kitsudo",
-  },
-  {
-    path: "/quoter",
-    redirect: "/projects/quoter",
   },
   {
     path: "/projects/kitsudo",

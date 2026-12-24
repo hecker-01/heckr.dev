@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { readdir, readFile, mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { access, readdir, readFile, mkdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -12,6 +12,7 @@ import {
   buildHeadTags,
   renderHeadTags,
 } from "../src/services/headTags.js";
+import { redirects } from "../src/router/redirects.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -126,6 +127,38 @@ const createPage = async (routePath, outputFile = null) => {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
   console.log(`prerendered ${routePath}`);
+  return page;
+};
+
+// GitHub Pages has no server redirects, so each alias in redirects.js gets a
+// small HTML page that forwards to its target. It carries the target's head
+// tags, so a shared short link previews like the real page.
+const createRedirect = async (alias, target, page) => {
+  const head = renderHeadTags(buildHeadTags({ ...page, noindex: true }));
+  const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${head}
+    <script>
+      location.replace("${target}" + location.search + location.hash);
+    </script>
+    <meta http-equiv="refresh" content="0; url=${target}" />
+  </head>
+  <body>
+    <p>Redirecting to <a href="${target}">${escapeHtml(page.title)}</a>…</p>
+  </body>
+</html>
+`;
+  const file = path.join(distDir, alias, "index.html");
+  const taken = await access(file).then(() => true, () => false);
+  if (taken) {
+    throw new Error(`redirects.js: '${alias}' is already a page or another alias`);
+  }
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, html);
+  console.log(`redirect ${alias} -> ${target}`);
 };
 
 const sitemapEntries = { post: [], project: [] };
@@ -160,10 +193,24 @@ for (const [sourceDir, kind] of [["posts", "post"], ["projects", "project"]]) {
   }
 }
 
+const pages = new Map();
 for (const routePath of routePaths) {
-  await createPage(routePath);
+  pages.set(routePath, await createPage(routePath));
 }
 await createPage("/404", path.join(distDir, "404.html"));
+
+for (const [alias, to] of Object.entries(redirects)) {
+  if (!/^(\/[a-z0-9]+(-[a-z0-9]+)*)+$/.test(alias)) {
+    throw new Error(
+      `redirects.js: alias '${alias}' must look like '/my-link' (lowercase letters, numbers, single hyphens, no trailing slash)`,
+    );
+  }
+  const target = to.endsWith("/") ? to : `${to}/`;
+  if (!pages.has(target)) {
+    throw new Error(`redirects.js: '${alias}' points to '${to}', which is not a page`);
+  }
+  await createRedirect(alias, target, pages.get(target));
+}
 
 const sitemapUrls = [
   { loc: new URL("/", origin).href, lastmod: newest([...sitemapEntries.post, ...sitemapEntries.project]) },
