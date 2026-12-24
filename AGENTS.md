@@ -12,7 +12,7 @@ Vue 3 + Vue Router + Tailwind 4, built with Vite, deployed to GitHub Pages (`.gi
 2. `scripts/optimize-images.js` – `.webp` + `-640.webp` for every PNG/JPEG in `public/`
 3. `vite build` – client bundle into `dist/`
 4. `vite build --ssr src/entry-server.js --outDir dist-ssr` – server entry
-5. `scripts/prerender-content-pages.js` – renders every route to static HTML, writes `sitemap.xml` and `404.html`, deletes `dist-ssr/`
+5. `scripts/prerender-content-pages.js` – renders every route to static HTML, writes the redirect pages, `sitemap.xml` and `404.html`, deletes `dist-ssr/`
 
 Run `npm run build` after any change to routes, content, images, head tags or scripts, and check the output in `dist/` (see "Verifying").
 
@@ -59,7 +59,13 @@ When touching pages or components:
 - Initial state must be computed synchronously in `setup` so the server and the first client render match. Do not load data in `onMounted` for content that should be in the HTML (see `Projects.vue`, `Posts.vue`, `ShowcaseCarousel.vue`). Avoid `Date.now()`/`Math.random()` in rendered output.
 - `<Teleport to="body">` cannot hydrate from prerendered markup. Render it only after mount (see `ImageLightbox.vue`).
 - Markdown is sanitized with DOMPurify. In Node there is no DOM, so `src/entry-server.js` injects a jsdom-backed sanitizer through `setSanitizer` in `markdownService.js`. Keep both paths working.
-- Routes live in `src/router/index.js` via `createAppRouter(history)`. Importing it must not touch browser APIs. `/kitsudo` redirects to `/projects/kitsudo`.
+- Routes live in `src/router/index.js` via `createAppRouter(history)`. Importing it must not touch browser APIs.
+
+## Redirects (short links)
+
+- Aliases such as `/quoter` -> `/projects/quoter/` live in `src/router/redirects.js`, one `"alias": "target"` line each. Do not add redirect routes to `src/router/index.js` or redirect HTML to `public/`.
+- The router uses the list for in-app navigation. The prerender script writes `dist/<alias>/index.html` for direct visits, with the target's head tags (link previews) plus `noindex`. Aliases stay out of the sitemap.
+- The build fails if an alias is malformed or already taken, or if its target is not a page.
 
 ## Sitemap, robots, llms.txt
 
