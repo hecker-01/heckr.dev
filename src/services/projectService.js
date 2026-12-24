@@ -48,6 +48,7 @@ const loadProjects = () => {
       github: frontmatter.github || null,
       status: frontmatter.status || "active",
       unlisted: frontmatter.unlisted === true,
+      featured: frontmatter.featured === true,
       content: body.trim(),
     });
   });
@@ -62,7 +63,10 @@ export const getAllProjects = (includeUnlisted = false) => {
   const projects = includeUnlisted
     ? [...cache]
     : cache.filter((project) => !project.unlisted);
-  return projects.sort((a, b) => a.title.localeCompare(b.title));
+  // Featured projects first, then alphabetical.
+  return projects.sort(
+    (a, b) => b.featured - a.featured || a.title.localeCompare(b.title),
+  );
 };
 
 export const getProjectBySlug = (slug) => {

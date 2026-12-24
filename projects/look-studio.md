@@ -8,6 +8,7 @@ tags: [pterodactyl, theme, php, typescript, react, game-hosting]
 url: https://builtbybit.com/resources/look-studio.138080/
 status: active
 unlisted: false
+featured: true
 ---
 
 ## About

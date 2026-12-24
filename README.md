@@ -157,6 +157,7 @@ Full project description with markdown...
 - `github` - Optional GitHub repository link
 - `status` - One of: active, archived, in-progress, beta
 - `unlisted` - If true, hidden from list but accessible via direct URL
+- `featured` - Optional. If true, shown before the other projects, which are sorted by title
 
 **markdown features supported:**
 
