@@ -94,6 +94,7 @@ tags: [pterodactyl, theme, php, typescript, react, game-hosting]
 url: https://builtbybit.com/resources/look-studio.138080/
 status: active
 unlisted: false
+featured: true
 ---
 
 ## About
@@ -650,4 +651,4 @@ Wordr never sends your content to a server. Markdown parsing, AST transformation
 - **Icons:** Font Awesome 6
 - **License:** GPL-2.0
   :::
-`}),i=()=>{let i=[],a=1;return Object.entries(r).forEach(([r,o])=>{let{frontmatter:s,content:c}=t(o,r),l=e(s,r,r);i.push({id:a++,slug:l,title:s.title||l,description:s.description||``,coverImage:s.coverImage||null,accentColor:s.accentColor||`mauve`,accentColorHex:n[s.accentColor]||n.mauve,tags:s.tags||[],url:s.url||null,urlLabel:s.urlLabel||`Live Site`,github:s.github||null,status:s.status||`active`,unlisted:s.unlisted===!0,content:c.trim()})}),i},a=null,o=(e=!1)=>(a||=i(),(e?[...a]:a.filter(e=>!e.unlisted)).sort((e,t)=>e.title.localeCompare(t.title))),s=e=>o(!0).find(t=>t.slug===e),c=()=>{let e=new Set;return o().forEach(t=>{t.tags.forEach(t=>e.add(t))}),Array.from(e).sort()};export{c as n,s as r,o as t};
+`}),i=()=>{let i=[],a=1;return Object.entries(r).forEach(([r,o])=>{let{frontmatter:s,content:c}=t(o,r),l=e(s,r,r);i.push({id:a++,slug:l,title:s.title||l,description:s.description||``,coverImage:s.coverImage||null,accentColor:s.accentColor||`mauve`,accentColorHex:n[s.accentColor]||n.mauve,tags:s.tags||[],url:s.url||null,urlLabel:s.urlLabel||`Live Site`,github:s.github||null,status:s.status||`active`,unlisted:s.unlisted===!0,featured:s.featured===!0,content:c.trim()})}),i},a=null,o=(e=!1)=>(a||=i(),(e?[...a]:a.filter(e=>!e.unlisted)).sort((e,t)=>t.featured-e.featured||e.title.localeCompare(t.title))),s=e=>o(!0).find(t=>t.slug===e),c=()=>{let e=new Set;return o().forEach(t=>{t.tags.forEach(t=>e.add(t))}),Array.from(e).sort()};export{c as n,s as r,o as t};
